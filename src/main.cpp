@@ -24,8 +24,6 @@ const int ALARM = 3;
 // State-variable
 int myState = WAIT;
 
-// Loop-variable
-int mySoundLoopIndex = 0;
 
 
 
@@ -93,6 +91,23 @@ void loop() {
 
       // Transistion
       if (( digitalRead(myPushbutton) == HIGH ) && ( digitalRead(myPIRSensor) == LOW )) {
+
+        tone(myBuzzer, 131);
+        delay(100);
+        tone(myBuzzer, 262);
+        delay(100);
+        tone(myBuzzer, 523);
+        delay(100);
+        tone(myBuzzer, 1047);
+        delay(100);
+        tone(myBuzzer, 1047);
+        delay(100);
+        tone(myBuzzer, 1319);
+        delay(100);
+        tone(myBuzzer, 1568);
+
+        noTone(myBuzzer);
+
         myState = MONITORING;
       }
       break;
@@ -107,7 +122,6 @@ void loop() {
 
       // Transistion
       if ( (digitalRead(myPIRSensor) == HIGH) ) {
-        mySoundLoopIndex = 0;
         myState = ALARM;
       }
       break;
@@ -115,15 +129,12 @@ void loop() {
     //#########################################################
     case ALARM:
 
-      mySoundLoopIndex = mySoundLoopIndex + 1;
-
       digitalWrite(myLEDRed, HIGH );
       tone(myBuzzer, 784);
       delay(100);
       digitalWrite(myLEDRed, LOW );
       noTone(myBuzzer);
       delay(100);
-
 
       digitalWrite(myLEDRed, HIGH );
       tone(myBuzzer, 784);
